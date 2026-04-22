@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     
     if (!prefersReducedMotion.matches) {
-        const animatedElements = document.querySelectorAll('.fade-in, .slide-up, .slide-left, .slide-right');
+        const animatedElements = document.querySelectorAll('.fade-in, .slide-up, .pop-in');
         
         const observerOptions = {
             root: null,
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     } else {
         // Fallback for reduced motion
-        document.querySelectorAll('.fade-in, .slide-up, .slide-left, .slide-right').forEach(el => {
+        document.querySelectorAll('.fade-in, .slide-up, .pop-in').forEach(el => {
             el.classList.add('visible');
             el.style.opacity = '1';
             el.style.transform = 'none';
@@ -107,11 +107,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scrollContainer && scrollCard && !prefersReducedMotion.matches) {
         window.addEventListener('scroll', () => {
             const windowHeight = window.innerHeight;
-            const elementTop = scrollContainer.offsetTop;
-            
-            // Calculate progress relative to screen (0 when starting to scroll past header)
-            // Adjust so animation finishes completely over a reasonable scroll distance
-            let rawProgress = (window.scrollY - (elementTop - 250)) / 400;
+            // Simply map progress to scrollY since it's the hero element
+            // This guarantees it responds instantly as soon as they scroll down.
+            let rawProgress = window.scrollY / 400;
             let progress = Math.min(Math.max(rawProgress, 0), 1);
             
             // Map to Framer Motion values:
